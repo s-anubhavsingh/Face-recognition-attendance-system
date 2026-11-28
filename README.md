@@ -17,13 +17,13 @@ present through live webcam recognition. Built with **Flask**, **OpenCV**
 ## Screenshots
 
 ### Dashboard
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](Screenshots/Dashboard.png)
 
 ### Live face recognition
-![Scan](screenshots/scan.png)
+![Scan](Screenshots/Register.png)
 
 ### Attendance log
-![Log](screenshots/log.png)
+![Log](Screenshots/Log.png)
 
 ## How it works
 
