@@ -14,6 +14,17 @@ present through live webcam recognition. Built with **Flask**, **OpenCV**
 - Remove a student and delete all of their face data
 - Dashboard showing registered students and today's check-ins
 
+## Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Live face recognition
+![Scan](screenshots/scan.png)
+
+### Attendance log
+![Log](screenshots/log.png)
+
 ## How it works
 
 1. **Detect**: OpenCV's Haar Cascade locates faces in each webcam frame.
@@ -54,8 +65,8 @@ present through live webcam recognition. Built with **Flask**, **OpenCV**
 Requires Python 3.9 or newer and a working webcam.
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/face-recognition-attendance-system.git
-cd face-recognition-attendance-system
+git clone https://github.com/s-anubhavsingh/Face-recognition-attendance-system.git
+cd Face-recognition-attendance-system
 
 python -m venv venv
 
