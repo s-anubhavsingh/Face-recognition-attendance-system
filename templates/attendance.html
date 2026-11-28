@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Scan / FaceAttend{% endblock %}
+{% block content %}
+
+<h2 class="mb-1">Take Attendance</h2>
+<p class="text-muted mb-4">Starts a live recognition session on this computer's webcam.</p>
+
+<div class="card p-4" style="max-width: 560px;">
+  <h5 class="mb-2">Start a Scan Session</h5>
+  <p class="text-muted small">
+    A webcam window will open. Recognized students are marked present automatically
+    (once per day each). Unrecognized faces are labeled <span class="pill" style="background:rgba(229,72,77,0.12); color:#C8373C;">Unknown</span>.
+    Press <code>q</code> in that window to finish the session.
+  </p>
+  <form method="POST">
+    <button type="submit" class="btn btn-primary">Start Attendance Session</button>
+  </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Register / FaceAttend{% endblock %}
+{% block content %}
+
+<h2 class="mb-1">Register a Student</h2>
+<p class="text-muted mb-4">This opens a webcam window on this computer. Look at the camera and stay still until samples finish capturing.</p>
+
+<div class="row g-3">
+  <div class="col-md-5">
+    <div class="card p-4">
+      <h5 class="mb-3">New Student</h5>
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label">Student ID</label>
+          <input type="text" class="form-control mono" name="student_id" placeholder="e.g. 21CS045" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-control" name="name" placeholder="e.g. Aanya Sharma" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Start Capturing Face</button>
+      </form>
+    </div>
+
+    <div class="card p-4 mt-3">
+      <h5 class="mb-2">Train Model</h5>
+      <p class="text-muted small mb-3">Run this after registering one or more students, and again any time you add someone new.</p>
+      <form method="POST" action="{{ url_for('train') }}">
+        <button type="submit" class="btn btn-outline-secondary w-100">Train Model</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-md-7">
+    <div class="card p-4">
+      <h5 class="mb-3">Registered Students</h5>
+      {% if students %}
+      <table class="table table-borderless align-middle">
+        <thead><tr><th>ID</th><th>Name</th><th>Registered</th><th></th></tr></thead>
+        <tbody>
+          {% for s in students %}
+          <tr>
+            <td class="mono">{{ s.student_id }}</td>
+            <td>{{ s.name }}</td>
+            <td class="text-muted small">{{ s.registered_on }}</td>
+            <td class="text-end">
+              <form method="POST" action="{{ url_for('delete_student', student_id=s.student_id) }}"
+                    onsubmit="return confirm('Remove {{ s.name }} and delete their face data? This cannot be undone.');">
+                <button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty-state">No students registered yet. Add one using the form on the left.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

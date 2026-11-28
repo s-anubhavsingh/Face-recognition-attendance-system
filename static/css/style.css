@@ -1,0 +1,165 @@
+/* ---------------------------------------------------------------
+   FaceAttend visual identity:
+   A "checkpoint scanner" feel -- pale blueprint background, ink-navy
+   text, and signal-light accents (green = granted/present, red = denied/
+   unknown) borrowed from badge-scanner hardware. Data (IDs, timestamps)
+   is set in monospace, like a terminal log; everything else is a clean
+   geometric sans.
+   --------------------------------------------------------------- */
+
+:root {
+  --bg: #EEF1F0;
+  --surface: #FFFFFF;
+  --ink: #11161A;
+  --muted: #5B6670;
+  --line: #DDE3E1;
+
+  --signal-go: #15B881;     /* present / granted */
+  --signal-stop: #E5484D;   /* unknown / denied */
+  --accent: #1D7A8C;        /* primary action color */
+  --accent-dark: #145D6B;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4, h5, .brand {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.mono, td.mono, .stat-number, table code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ---- Top bar ---- */
+.topbar {
+  background: var(--ink);
+  border-bottom: 3px solid var(--accent);
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+}
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.brand-sub {
+  color: #8A9498;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+.brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--signal-go);
+  box-shadow: 0 0 0 3px rgba(21, 184, 129, 0.25);
+  display: inline-block;
+}
+.topnav a {
+  color: #C2C9CC;
+  text-decoration: none;
+  margin-left: 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.topnav a:hover { color: #fff; }
+.topnav a.active {
+  color: #fff;
+  border-bottom-color: var(--accent);
+}
+
+/* ---- Cards ---- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+/* ---- Stat strips (signature element) ---- */
+.stat-strip {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 1.1rem 1.4rem;
+}
+.stat-strip.go { border-left-color: var(--signal-go); }
+.stat-label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.stat-number {
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-top: 0.15rem;
+}
+
+/* ---- Action cards on dashboard ---- */
+.action-card h5 { font-weight: 600; margin-bottom: 0.35rem; }
+.action-card p { color: var(--muted); font-size: 0.92rem; }
+
+/* ---- Buttons ---- */
+.btn-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+.btn-primary:hover, .btn-primary:focus {
+  background-color: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+.btn-outline-secondary {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+/* ---- Tables (read like a scan log) ---- */
+table { font-size: 0.93rem; }
+thead th {
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 600;
+  border-bottom-width: 1px !important;
+}
+td.mono { color: var(--ink); }
+
+/* ---- Status pill ---- */
+.pill {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.pill-go { background: rgba(21,184,129,0.12); color: #0E8C61; }
+
+/* ---- Empty state ---- */
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--muted);
+}

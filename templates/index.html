@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Dashboard / FaceAttend{% endblock %}
+{% block content %}
+
+<h2 class="mb-1">Dashboard</h2>
+<p class="text-muted mb-4">Overview of registered students and today's check-ins.</p>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="stat-strip">
+      <div class="stat-label">Registered Students</div>
+      <div class="stat-number">{{ student_count }}</div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="stat-strip go">
+      <div class="stat-label">Present Today</div>
+      <div class="stat-number">{{ today_count }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-4 g-3">
+  <div class="col-md-4">
+    <div class="card p-4 action-card">
+      <h5>1. Register a student</h5>
+      <p>Capture ~40 face samples for a new student via webcam.</p>
+      <a href="{{ url_for('register') }}" class="btn btn-primary btn-sm">Go to Register</a>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-4 action-card">
+      <h5>2. Scan &amp; mark attendance</h5>
+      <p>Run a live recognition session to check students in.</p>
+      <a href="{{ url_for('attendance') }}" class="btn btn-primary btn-sm">Start Scan</a>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-4 action-card">
+      <h5>3. Review the log</h5>
+      <p>Browse attendance by date and export it as CSV.</p>
+      <a href="{{ url_for('records') }}" class="btn btn-primary btn-sm">View Log</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
